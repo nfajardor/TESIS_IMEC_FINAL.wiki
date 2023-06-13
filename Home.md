@@ -44,11 +44,14 @@ A continuación se muestran los pasos a seguir para usar el banco de pruebas.
 ### Inicializar el proyecto 
 Para inicializar el proyecto es necesario abrir una terminal y ubicarse en el directorio 'ros_scripts'. Al abrir la terminal usted se encontrará en el directorio './Home/NOMBRE_USUARIO/', donde NOMBRE_USUARIO es el nombre del usuario de la sesión activa en el computador. Para ubicarse en el directorio objetivo basta con navegar por el sistema de archivos desde la terminal usando los comandos _'ls'_ para visualizar todos los documentos y archivos presentes en el directorio actual y _'cd X'_ para entrar al directorio X que está presente en el directorio actual, o subir un nivel en el sistema de archivos en caso de usar el comando _'cd ..'_.
 
-Una vez se encuentre en el directorio 'ros_scripts' debe ejecutar el comando _'roscore'_
+Una vez se encuentre en el directorio 'ros_scripts' debe ejecutar el comando _'roscore'_ para inicializar ROS y posteriormente abrir una nueva terminal y ubicarla en el mismo directorio. Una vez hecho esto, en la nueva terminal escribir los comandos _'source devel/setup.bash'_ y _'rosrun scripts master.py'_, lo que convertirá la terminal en un menú de opciones para poder hacer uso del banco de pruebas.
+
+### Ejecución de tareas
 
 ### Creación y edición de mundos
 
 ### Definición de tareas y conexión con ROS
+
 
 # Referencias
 [1] _ROS - Robot Operating System_. Open Robotics. https://www.ros.org/
