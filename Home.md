@@ -8,10 +8,16 @@ El directorio principal del repositorio contiene un archivo README.md (que únic
 Este directorio es un workspace de ROS creado mediante el comando '_catkin_make_' [3]. Los componentes relevantes de este workspace se encuentran en el directorio _scripts_ del paquete con el mismo nombre. En este se encuentran los archivos _master.py_ y _mapCreator.py_, los cuales son la base para el banco de pruebas, y dos archivos que especifican tareas de ejemplo para el sistema (_findReward.py_ y _pickReward.py_).
 
 ## controllers
+Este es uno de los dos directorios que se crean automáticamente al crear un proyecto en Webots. En este es donde se guardan de forma automática todos los controladores creados por el usuario en este software. Cada vez que uno de estos es creado, se crea crea un directorio propio por cada controlador que contiene el archivo del mismo. En el caso de este repositorio se cuenta con dos controladores creados: _epuck-pick-rewards_ y _testing-movement_.
 
 ## worlds
+Este es el otro directorio que se crea de forma automática con la creación de un proyecto en Webots. En este se guardan los archivos con extensión .wbt que son usados por este software para construir los mundos sobre los que se simulan los comportamientos. En el caso de este repositorio se cuenta con dos mundos: _testing.wbt_ y _webots.wbt_.
 
 ## data
+Este es un directorio creado para guardar la información relevante de los mundos creados por el banco de pruebas. Consiste en un archivo de texto _mapList.txt_ que contiene una lista de todos los mapas guardados y por cada uno de estos, un archivo _.json_ que contiene las propiedades de este: 
+* 'map' indica la estructura básica del mapa (las coordenadas en la cuadrícula que tienen obstáculos).
+* 'bot_configs' contiene una lista con todas las configuraciones de robots disponibles para ese mapa (cada una es una lista de robots que tiene su nombre, coordenadas y orientación).
+* 'rwd_configs' contiene una lista con todas las configuraciones de recompensas disponibles para ese mapa (cada una con una lista de recompensas que tiene sus coordenadas).
 
 # Explicación del código 
 
