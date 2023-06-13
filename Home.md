@@ -32,13 +32,19 @@ En una máquina con un sistema operativo Ubuntu 20.04:
 * Instalar ROS Noetic siguiendo las instrucciones presentes en: http://wiki.ros.org/noetic/Installation/Ubuntu. [4]
 * Instalar Webots siguiendo las instrucciones presentes en: https://cyberbotics.com/doc/guide/installation-procedure. [5]
 
-Para asegurar la compatibilidad entre ROS y los controladores en Webots, es necesario instalar el paquete webots_ros siguiendo las instrucciones en https://cyberbotics.com/doc/guide/tutorial-9-using-ros [6].
+Para asegurar la compatibilidad entre ROS y los controladores en Webots, es necesario instalar el paquete webots_ros siguiendo las instrucciones en https://cyberbotics.com/doc/guide/tutorial-9-using-ros [6]. 
 
-## Descarga del repositorio
+Adicionalmente, si se desea manejar controladores de robots escritos en Python, es posible que se presenten errores al importar el paquete _rospy_ en el controlador. Para solucionar esto basta con copiar los contenidos del directorio 'dist-packages' que se encuentra en la ruta: '.../ros/noetic/lib/python3/' (es necesario tener habilitada la visualización de archivos ocultos) y pegarlos en el directorio '.../webots/lib/controller/python/', donde '.../' representa la ruta a los directorios de instalación de ROS y Webots.
+
+Una vez hecho esto, se debe descargar este repositorio por cualquier método conveniente.
 
 ## Uso del banco de pruebas 
+A continuación se muestran los pasos a seguir para usar el banco de pruebas.
 
 ### Inicializar el proyecto 
+Para inicializar el proyecto es necesario abrir una terminal y ubicarse en el directorio 'ros_scripts'. Al abrir la terminal usted se encontrará en el directorio './Home/NOMBRE_USUARIO/', donde NOMBRE_USUARIO es el nombre del usuario de la sesión activa en el computador. Para ubicarse en el directorio objetivo basta con navegar por el sistema de archivos desde la terminal usando los comandos _'ls'_ para visualizar todos los documentos y archivos presentes en el directorio actual y _'cd X'_ para entrar al directorio X que está presente en el directorio actual, o subir un nivel en el sistema de archivos en caso de usar el comando _'cd ..'_.
+
+Una vez se encuentre en el directorio 'ros_scripts' debe ejecutar el comando _'roscore'_
 
 ### Creación y edición de mundos
 
