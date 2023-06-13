@@ -60,13 +60,22 @@ El banco de pruebas permite la creación de mundos, o mapas, que pueden ser usad
 Desde el menú interactivo que se muestra al ejecutar el comando _'rosrun scripts master.py'_ en la terminal se debe seleccionar la opción '1' para entrar al menú de creación y edición de mapas. 
 
 #### Crear un nuevo mapa
-El método usado para la creación del mapa se basa en una implementación del algoritmo de Prim para crear un árbol de recubrimiento mínimo (MST) en un grafo [7]. El algoritmo implementado cuenta con los siguientes pasos:
+El método usado para la creación del mapa se basa en el algoritmo de Prim para crear un árbol de recubrimiento mínimo (MST) en un grafo [7], pero haciendo algunos cambios para poder dar más variabilidad a los mapas creados. El algoritmo implementado cuenta con los siguientes pasos:
 1. Crear un grafo con solo vértices. Por simplicidad se puede pensar que los vértices están ordenados en un rectángulo de _w_ vértices de ancho por _h_ vértices de alto.
 2. Agregar ejes conectando vértices adyacentes horizontal y verticalmente (no diagonalmente).
-3. Traducir el grafo a una matriz de números naturales de tamaño _2*w-1_ X _2*h-1_, donde cada una de las celdas que tengan ambas coordenadas pares (dado que estas inicien en 0) representa un vértice y es marcada con un 0, y las celdas adyacentes (horizontal o verticalmente, no diagonal) representan 
-Para crear un mapa basta con seleccionar la opción '1' nuevamente, lo que comenzará un diálogo en el que se preguntan por los parámetros del mundo a crear: width, height, probabilidad de ciclos, y peso de obstáculos en coordenadas impares. Los parámetros width y height representan indirectamente el ancho y el alto de la cuadrícula del mapa respectivamente. El valor del ancho y alto reales del mundo son dos veces el valor del parámetro respectivo y restando uno. El parámetro probabilidad de ciclos 
+3. Traducir el grafo a una matriz de números naturales de tamaño _2*w-1_ X _2*h-1_, donde cada una de las celdas que tengan ambas coordenadas pares (dado que estas inicien en 0) representa un vértice y es marcada con un 0, y las celdas adyacentes (horizontal o verticalmente, no diagonal) representan los ejes y son marcados con un peso aleatorio entre 1 y el tamaño de la matriz. Las celdas restantes (las que tienen las dos coordenadas impares) son marcadas con 1.
+4. Seleccionar un vértice aleatorio en la matriz (celda con ambas coordenadas pares) y añadirlo al árbol.
+5. Encontrar una lista con ejes tentativos a agregar. Para encontrar esta lista de ejes tentativos se analizan todos los ejes conectados a los vértices del árbol que aún no hagan parte de este. Si ese eje se conecta con un vértice que no haga parte del árbol, se agrega a la lista de ejes tentativos. Si se conecta con un vértice dentro del árbol se hace una prueba de probabilidad que si es superada, agrega el eje a la lista. Esto se hace con el fin de generar ciclos en el árbol, para que el entorno creado no sea un laberinto perfecto sino que tenga una mayor variabilidad.
+6. Encontrar el eje de menor peso en la lista de ejes tentativos.
+7. Añadir ese eje y el vértice con el que conecta (en caso de que aún no esté conectado al árbol) al árbol. La celda correspondiente al eje agregado queda marcada con un 0.
+8. Repetir los pasos 5 a 7 hasta que todos los vértices estén en el árbol.
+9. Para todos los ejes restantes en el grafo, marcar su celda correspondiente en la matriz con un 1. De este modo se resulta en una matriz de 1 y 0 donde 1 representa que en esa posición hay un obstáculo y 0 representa que no hay nada.
 
+Para crear un mapa basta con seleccionar la opción '1' nuevamente, lo que comenzará un diálogo en el que se preguntan por los parámetros del mundo a crear: ancho, alto, probabilidad de ciclos, y peso de obstáculos en coordenadas impares. Los parámetros ancho y alto representan los valores _w_ y _h_ de la cuadrícula de vértices en el paso 1 del mapa. El parámetro de probabilidad de ciclos indica la probabilidad usada en la prueba del paso 6 para agregar ciclos al árbol. Finalmente, el parámetro de peso de obstáculos en coordenadas impares representa la probabilidad de cada obstáculo en celdas con ambas coordenadas impares de cambiar por un espacio vacío.
 
+Una vez se termina esto, se pide al usuario que ingrese un nombre para el mapa recién creado, con lo que persiste la información de este en memoria.
+
+#### Editar un mapa 
 
 ### Definición de tareas y conexión con ROS
 
