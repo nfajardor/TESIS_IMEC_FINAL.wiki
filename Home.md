@@ -47,10 +47,19 @@ Para inicializar el proyecto es necesario abrir una terminal y ubicarse en el di
 Una vez se encuentre en el directorio 'ros_scripts' debe ejecutar el comando _'roscore'_ para inicializar ROS y posteriormente abrir una nueva terminal y ubicarla en el mismo directorio. Una vez hecho esto, en la nueva terminal escribir los comandos _'source devel/setup.bash'_ y _'rosrun scripts master.py'_, lo que convertirá la terminal en un menú de opciones para poder hacer uso del banco de pruebas.
 
 ### Ejecución de tareas
+Una vez abierto el menú interactivo se pueden observar tres opciones: Editar un mundo, hacer una tarea, salir de la aplicación. Para ejecutar una tarea es necesario seleccionar la segunda opción, por lo que simplemente digite el número '2' y presione la tecla 'enter'. Esto lo llevará a un nuevo menú en el que se listan todas las tareas definidas actualmente en el banco de pruebas. Para ejecutar la tarea deseada simplemente digite el número de la misma y presione la tecla 'enter' para comenzar con la ejecución de la tarea seleccionada. Los pasos inmediatos a seguir dependen de la forma en que la tarea es definida por el usuario (ver sección 'Definición de tareas y conexión con ROS'). Para el caso del ejemplo propuesto, estos pasos inmediatos se basan en la selección de un mapa, configuración de robots y de recompensas ya existentes, o creación de estos elementos para usar en la prueba. 
+
+Una vez se terminen de ejecutar estos pasos en la terminal, es necesario abrir Webots. Para esto basta con abrirla mediante la interfaz de Ubuntu o en una nueva terminal escribir el comando _'webots'_. Dado que este software al iniciar abre automáticamente el último mundo abierto, la primera vez que se realice este proceso es necesario abrir manualmente el archivo _'webots.wbt'_ desde Webots. Esto hará que a partir de ese momento, y hasta que se abra manualmente otro mundo, cada vez que se abra Webots se esté usando el archivo de mundo en uso por la tarea actual. 
+
+En caso de querer ejecutar otra tarea, o usar una configuración diferente de mapa/robots/recompensas para una misma tarea es necesario cerrar webots, detener la ejecución de la tarea desde la terminal (en la que usó el comando _'rosrun scripts master.py'_) usando la combinación de teclas 'Ctrl + C' y posteriormente 'Ctrl + Z' (esta última en caso de que no se detenga con solo la primera), y finalmente ejecutar nuevamente el comando _'rosrun scripts master.py'_ para así iniciar nuevamente con el menú y seguir los pasos ya establecidos.
+
+Es posible que al usar el banco de pruebas por un tiempo prolongado ocurran errores de conectividad entre el script 'master.py' y los controladores, lo cual se puede solucionar cerrando todas las terminales y repetir el proceso de inicialización y ejecución.
 
 ### Creación y edición de mundos
 
 ### Definición de tareas y conexión con ROS
+
+### Creación de nuevos controladores
 
 
 # Referencias
