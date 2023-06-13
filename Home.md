@@ -76,6 +76,13 @@ Para crear un mapa basta con seleccionar la opción '1' nuevamente, lo que comen
 Una vez se termina esto, se pide al usuario que ingrese un nombre para el mapa recién creado, con lo que persiste la información de este en memoria.
 
 #### Editar un mapa 
+Para editar un mapa pre existente basta con seleccionar la opción '2' en el menú de mapa que se abre tras seleccionar la opción '1' en el menú principal del banco de pruebas.
+
+Una vez en el menú de edición de mapa, se le presenta al usuario la lista de los mapas que actualmente están en memoria, y se le pide seleccionar el mapa a editar.
+
+Una vez seleccionado esto, el usuario puede realizar dos tipos de edición sobre el mapa: agregar configuraciones de robots o agregar configuraciones de recompensas. Adicionalmente, se tienen opciones para ver las configuraciones previamente agregadas. 
+
+Al seleccionar cualquiera de las opciones de edición, se le pide al usuario el método para agregar estas configuraciones, si es un añadido aleatorio o manual. Para ambos casos se pide la cantidad de elementos a agregar a la configuración. En el caso del manual se deben agregar manualmente las coordenadas de cada uno de los elementos (sea robot o recompensa) y, en caso del robot, la orientación inicial (Norte, Sur, Este u Oeste).
 
 ### Definición de tareas y conexión con ROS
 
