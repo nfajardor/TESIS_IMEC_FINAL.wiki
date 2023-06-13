@@ -1,8 +1,6 @@
 # Introducción al repositorio
 Este repositorio consiste en un workspace de ROS (Robot Operating System) [1] y Webots (un Software de simulación) [2] que permita a los usuarios realizar pruebas en robots móviles mientras estos desarrollan tareas especificadas por el mismo, y así obtener métricas de desempeño.
 
-
-
 Este proyecto se realizó usando las siguientes distribuciones de software y sistema operativo:
 * ROS Noetic
 * Webots 2023a
@@ -58,10 +56,16 @@ En caso de querer ejecutar otra tarea, o usar una configuración diferente de ma
 Es posible que al usar el banco de pruebas por un tiempo prolongado ocurran errores de conectividad entre el script 'master.py' y los controladores, lo cual se puede solucionar cerrando todas las terminales y repetir el proceso de inicialización y ejecución.
 
 ### Creación y edición de mundos
+El banco de pruebas permite la creación de mundos, o mapas, que pueden ser usados como entornos para evaluar el desempeño de robots mientras desarrollan las tareas propuestas. Estos mapas consisten en matrices de 1 y 0 que representan posiciones de obstáculos o espacios vacíos, respectivamente. Paralelo a esto, se permite la definición de configuraciones de robots (una lista de robots con coordenadas y orientación iniciales para cada uno) y de recompensas estáticas (lista de coordenadas de las recompensas).
 Desde el menú interactivo que se muestra al ejecutar el comando _'rosrun scripts master.py'_ en la terminal se debe seleccionar la opción '1' para entrar al menú de creación y edición de mapas. 
 
 #### Crear un nuevo mapa
-Para crear un mapa basta con seleccionar la opción '1' nuevamente, lo que comenzará un diálogo en el que se preguntan por los parámetros del mundo a crear: width, height, probabilidad de ciclos, y peso de obstáculos en coordenadas impares. Antes de explicar el significado de estos parámetros es necesario hablar del método usado para la creación del mundo.
+El método usado para la creación del mapa se basa en una implementación del algoritmo de Prim para crear un árbol de recubrimiento mínimo (MST) en un grafo [7]. El algoritmo implementado cuenta con los siguientes pasos:
+1. Crear un grafo con solo vértices. Por simplicidad se puede pensar que los vértices están ordenados en un rectángulo de _w_ vértices de ancho por _h_ vértices de alto.
+2. Agregar ejes conectando vértices adyacentes horizontal y verticalmente (no diagonalmente).
+3. Traducir el grafo a una matriz de números naturales de tamaño _2*w-1_ X _2*h-1_, donde cada una de las celdas que tengan ambas coordenadas pares (dado que estas inicien en 0) representa un vértice y es marcada con un 0, y las celdas adyacentes (horizontal o verticalmente, no diagonal) representan 
+Para crear un mapa basta con seleccionar la opción '1' nuevamente, lo que comenzará un diálogo en el que se preguntan por los parámetros del mundo a crear: width, height, probabilidad de ciclos, y peso de obstáculos en coordenadas impares. Los parámetros width y height representan indirectamente el ancho y el alto de la cuadrícula del mapa respectivamente. El valor del ancho y alto reales del mundo son dos veces el valor del parámetro respectivo y restando uno. El parámetro probabilidad de ciclos 
+
 
 
 ### Definición de tareas y conexión con ROS
