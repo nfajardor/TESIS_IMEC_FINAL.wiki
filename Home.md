@@ -1,6 +1,8 @@
 # Introducción al repositorio
 Este repositorio consiste en un workspace de ROS (Robot Operating System) [1] y Webots (un Software de simulación) [2] que permita a los usuarios realizar pruebas en robots móviles mientras estos desarrollan tareas especificadas por el mismo, y así obtener métricas de desempeño.
 
+
+
 Este proyecto se realizó usando las siguientes distribuciones de software y sistema operativo:
 * ROS Noetic
 * Webots 2023a
@@ -59,7 +61,8 @@ Es posible que al usar el banco de pruebas por un tiempo prolongado ocurran erro
 Desde el menú interactivo que se muestra al ejecutar el comando _'rosrun scripts master.py'_ en la terminal se debe seleccionar la opción '1' para entrar al menú de creación y edición de mapas. 
 
 #### Crear un nuevo mapa
-Para crear un mapa basta con seleccionar la opción '1' nuevamente, lo que comenzará un diálogo en el que se preguntan por los parámetros del mapa a crear: width, height, 
+Para crear un mapa basta con seleccionar la opción '1' nuevamente, lo que comenzará un diálogo en el que se preguntan por los parámetros del mundo a crear: width, height, probabilidad de ciclos, y peso de obstáculos en coordenadas impares. Antes de explicar el significado de estos parámetros es necesario hablar del método usado para la creación del mundo.
+
 
 ### Definición de tareas y conexión con ROS
 
@@ -73,3 +76,4 @@ Para crear un mapa basta con seleccionar la opción '1' nuevamente, lo que comen
 [4] _Ubuntu Install of ROS Noetic_. Open Robotics. http://wiki.ros.org/noetic/Installation/Ubuntu
 [5] _Webots User Guide Installation Procedure_. Cyberbotics. https://cyberbotics.com/doc/guide/installation-procedure
 [6] _Webots User Guide Tutorial 9: Using ROS (60 Minutes). Cyberbotics. https://cyberbotics.com/doc/guide/tutorial-9-using-ros
+[7] Cormen, T.H., Leiserson, C.E., Rivest, R.L., Stein, C., _Introduction to algorithms_, MIT Press, 2009.
