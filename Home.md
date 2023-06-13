@@ -56,6 +56,10 @@ En caso de querer ejecutar otra tarea, o usar una configuración diferente de ma
 Es posible que al usar el banco de pruebas por un tiempo prolongado ocurran errores de conectividad entre el script 'master.py' y los controladores, lo cual se puede solucionar cerrando todas las terminales y repetir el proceso de inicialización y ejecución.
 
 ### Creación y edición de mundos
+Desde el menú interactivo que se muestra al ejecutar el comando _'rosrun scripts master.py'_ en la terminal se debe seleccionar la opción '1' para entrar al menú de creación y edición de mapas. 
+
+#### Crear un nuevo mapa
+Para crear un mapa basta con seleccionar la opción '1' nuevamente, lo que comenzará un diálogo en el que se preguntan por los parámetros del mapa a crear: width, height, 
 
 ### Definición de tareas y conexión con ROS
 
