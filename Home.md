@@ -28,6 +28,11 @@ Este es un directorio creado para guardar la información relevante de los mundo
 A continuación se presentan las instrucciones de uso del banco de pruebas:
 
 ## Instalación de Software
+En una máquina con un sistema operativo Ubuntu 20.04:
+* Instalar ROS Noetic siguiendo las instrucciones presentes en: http://wiki.ros.org/noetic/Installation/Ubuntu. [4]
+* Instalar Webots siguiendo las instrucciones presentes en: https://cyberbotics.com/doc/guide/installation-procedure. [5]
+
+Para asegurar la compatibilidad entre ROS y los controladores en Webots, es necesario instalar el paquete webots_ros siguiendo las instrucciones en https://cyberbotics.com/doc/guide/tutorial-9-using-ros [6].
 
 ## Descarga del repositorio
 
@@ -43,3 +48,6 @@ A continuación se presentan las instrucciones de uso del banco de pruebas:
 [1] _ROS - Robot Operating System_. Open Robotics. https://www.ros.org/
 [2] _Simulating your robots with Webots_. Cyberbotics. https://cyberbotics.com/
 [3] F. de la Rosa, J. C. Arroyo. (2022). Taller #1 - Introducción a ROS. 
+[4] _Ubuntu Install of ROS Noetic_. Open Robotics. http://wiki.ros.org/noetic/Installation/Ubuntu
+[5] _Webots User Guide Installation Procedure_. Cyberbotics. https://cyberbotics.com/doc/guide/installation-procedure
+[6] _Webots User Guide Tutorial 9: Using ROS (60 Minutes). Cyberbotics. https://cyberbotics.com/doc/guide/tutorial-9-using-ros
