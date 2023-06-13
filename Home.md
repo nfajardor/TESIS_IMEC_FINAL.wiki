@@ -1,6 +1,11 @@
 # Introducción al repositorio
 Este repositorio consiste en un workspace de ROS (Robot Operating System) [1] y Webots (un Software de simulación) [2] que permita a los usuarios realizar pruebas en robots móviles mientras estos desarrollan tareas especificadas por el mismo, y así obtener métricas de desempeño.
 
+Este proyecto se realizó usando las siguientes distribuciones de software y sistema operativo:
+* ROS Noetic
+* Webots 2023a
+* Ubuntu 20.04
+
 # Estructura del repositorio
 El directorio principal del repositorio contiene un archivo README.md (que únicamente contiene un enlace a esta wiki) y cuatro directorios: controllers, data, ros_scripts, y worlds.
 
@@ -19,9 +24,20 @@ Este es un directorio creado para guardar la información relevante de los mundo
 * 'bot_configs' contiene una lista con todas las configuraciones de robots disponibles para ese mapa (cada una es una lista de robots que tiene su nombre, coordenadas y orientación).
 * 'rwd_configs' contiene una lista con todas las configuraciones de recompensas disponibles para ese mapa (cada una con una lista de recompensas que tiene sus coordenadas).
 
-# Explicación del código 
-
 # Instrucciones de uso
+A continuación se presentan las instrucciones de uso del banco de pruebas:
+
+## Instalación de Software
+
+## Descarga del repositorio
+
+## Uso del banco de pruebas 
+
+### Inicializar el proyecto 
+
+### Creación y edición de mundos
+
+### Definición de tareas y conexión con ROS
 
 # Referencias
 [1] _ROS - Robot Operating System_. Open Robotics. https://www.ros.org/
