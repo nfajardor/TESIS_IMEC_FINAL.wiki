@@ -85,8 +85,10 @@ Una vez seleccionado esto, el usuario puede realizar dos tipos de edición sobre
 Al seleccionar cualquiera de las opciones de edición, se le pide al usuario el método para agregar estas configuraciones, si es un añadido aleatorio o manual. Para ambos casos se pide la cantidad de elementos a agregar a la configuración. En el caso del manual se deben agregar manualmente las coordenadas de cada uno de los elementos (sea robot o recompensa) y, en caso del robot, la orientación inicial (Norte, Sur, Este u Oeste).
 
 ### Definición de nuevas tareas
+Para explicar los procesos requeridos para la definición de nuevas tareas se va a hacer uso de una tarea previamente definida como ejemplo.
 
 #### Creación de una nueva tarea
+
 
 #### Mapas con condiciones especiales
 
