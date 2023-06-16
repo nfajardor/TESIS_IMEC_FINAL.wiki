@@ -122,7 +122,13 @@ En sí, se recomienda que todo lo referente a la definición de tareas se haga e
 ![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/318c157d-1085-4080-917d-7d03f1d4b2fa)
 
 En caso de que la tarea requiera cambios importantes en el mundo, como se mencionó anteriormente, es necesario hacer los cambios pertinentes acá. Algunos ejemplos de cambios útiles pueden ser:
- ** s
+1. Cambiar las propiedades del material de la arena (RectangleArena) y los obstáculos por un color sólido y sin sombras ni brillo para hacer ensayos con cámaras en los robots.
+2. Agregar nuevas líneas para agregar robots en caso de que se busque que no todos tengan el mismo comportamiento, con lo que se cambiaría el controlador del nuevo robot.
+3. Agregar otro tipo de recompensa, sea positiva o negativa, y representarla de forma diferente (como un color distinto o incluso un objeto sólido).
+4. Agregarle un nuevo tipo de sensor al robot, con lo que es necesario definir su tipo, posición, orientación, entre otros parámetros.
+Es altamente recomendado que antes de realizar cambios a este método se hagan pruebas manuales en el simulador donde se ensayen los nuevos componentes y así observar los cambios en el archivo del mundo para tener una guía de cómo plantear y automatizar estos cambios.
+
+* los métodos 'initialize_ros()' y 'send_greeting()' son las bases de 
 
 # Referencias
 [1] _ROS - Robot Operating System_. Open Robotics. https://www.ros.org/
