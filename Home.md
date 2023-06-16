@@ -87,7 +87,6 @@ Al seleccionar cualquiera de las opciones de edición, se le pide al usuario el 
 ### Definición de nuevas tareas
 A continuación, se presentan instrucciones recomendadas para que los usuarios puedan realizar los cambios requeridos al código para que se ajuste a sus necesidades.
 
-#### Creación de una nueva tarea
 Para crear una nueva tarea se recomienda crear un nuevo archivo de python en el directorio 'scripts' del paquete con el mismo nombre en el workspace de ros_scripts en el que se desarrolle todo el código pertinente a la tarea. En este punto es importante recordar que la primera línea debe ser un comentario que referencie la dirección al intérprete de Python, en caso de que se vaya a hacer uso de paquetes de ROS en ese script:
 
  ![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/9446af30-0129-40b9-956c-9800cbad1987)
@@ -103,15 +102,15 @@ Para ejecutar esa nueva tarea es necesario realizar algunos ajustes al código d
 
  ![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/45423588-f9c9-49dc-ab7f-0c86978dc17f)
 
+Ahora se va a exponer la estructura de la clase PickRewards para dar ideas al usuario de cómo pueda definir las tareas que quiera solucionar.
 
+El método principal de la clase PickRewards es el método 'init()', el cual se ejecuta automáticamente cuando se llama el constructor desde el archivo master.py. Este está definido por dos secciones: creación de atributos de la clase (líneas 645 - 662) y llamado a métodos de apoyo (líneas 666 - 675).
 
-#### Mapas con condiciones especiales
+![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/8c770a61-c180-459c-8802-1b3c9466abf5)
 
-#### Crear nuevos controladores
+Los atributos de la clase son variables globales (a las que se puede acceder desde cualquier método de la clase) que sirven para guardar información requerida por más de un método. En nuestro caso hay un par de variables con las rutas hacia directorios importantes dentro del sistema de archivos del proyecto, información acerca del mapa y las localizaciones de los robots/recompensas, el nombre del controlador que van a usar los robots, arreglos con los publishers y subscribers de ROS usados, entre otros.
 
-#### Conexión con ROS
-
-#### Obtención de métricas
+El llamado a los métodos de apoyo se hace para mantener un código más legible y fácil de entender, además de hacer más sencillo que se hagan cambios a futuro. El método 'set_up_task()'
 
 
 # Referencias
