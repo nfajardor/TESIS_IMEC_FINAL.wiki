@@ -133,11 +133,19 @@ Es altamente recomendado que antes de realizar cambios a este método se hagan p
 ![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/55b1c154-3648-425c-bb8a-03d349976d72)
 ![WhatsApp Image 2023-06-16 at 03 39 26](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/56e84cb9-d3bc-4306-a345-2382989cc965)
 
-* Finalmente, el método 'send_greeting()' se encarga de realizar un 'saludo' a cada uno de los robots. Esto se hace mediante el envío de un mensaje con una estructura definida 
+* Finalmente, el método 'send_greeting()' se encarga de realizar un 'saludo' a cada uno de los robots. Esto se hace mediante el envío de un mensaje con una estructura definida. Cuando el controlador del robot interpreta este mensaje, envía un saludo de vuelta que, al ser interpretado, indica que ya no es necesario saludar a ese robot. Una vez todos los robots hayan sido saludados, y estos hayan respondido, se deja de cumplir la condición en la línea 630, lo que indica que la comunicación con todos los robots es correcta y se puede proceder. 
 
 ![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/f72bac44-4c2d-4e7f-acfe-0a8591060c43)
 
+Al manejar únicamente mensajes de tipo string es necesario que se tenga una estructura de mensaje establecida, para poder interpretar de manera correcta los mensajes que se reciben. En el caso del ejemplo, se maneja una estructura de mensaje del maestro a cada robot, y dos estructuras de mensaje del robot a cada maestro: 
+* El maestro le envía únicamente el mensaje de saludo a cada robot, el cual tiene la estructura '0||INSTRUCCIONES', donde 0 corresponde a un identificador del tipo de mensaje (en este caso un saludo) y INSTRUCCIONES es un arreglo con las instrucciones que debe seguir el robot para completar la tarea. 
+* El robot puede enviar mensajes de saludo y de fin de tarea. El mensaje de saludo tiene la estructura '0||NOMBRE', donde 0 representa el identificador para que el maestro lo pueda interpretar, y NOMBRE se refiere al nombre propio del robot, para poder identificar el que haya enviado el mensaje. El mensaje de fin de tarea tiene la estructura '1||NOMBRE||METRICAS', donde 1 es el identificador, NOMBRE es el nombre del robot, y métricas son las métricas que el robot midió durante la ejecución de la tarea. 
 
+La siguiente imagen muestra el código de la función callback en el nodo maestro, en la cual se puede mostrar como se interpretan los mensajes recibidos por los robot.
+
+![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/2ae6c5da-a2f1-4c4a-a372-4a8f8d547669)
+
+Una ventaja de tener una estructura de mensajes clara y ordenada es que permite programar comportamientos más dinámicos entre robots y maestro. Un ejemplo de esto es que en caso de que cada robot le indique al maestro su posición en todo momento, el maestro pueda interpretar los mensajes y predecir si pueda ocurrir un choque entre robots, con lo que este les envíe instrucciones para evitarlo.
 
 # Referencias
 [1] _ROS - Robot Operating System_. Open Robotics. https://www.ros.org/
