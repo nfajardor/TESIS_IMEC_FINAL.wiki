@@ -94,9 +94,13 @@ Para crear una nueva tarea se recomienda crear un nuevo archivo de python en el 
 
 Para ejecutar esa nueva tarea es necesario realizar algunos ajustes al código del script 'master.py':
 
-* Importar la tarea al archivo. En el ejemplo presentado, se definió la tarea pickRewards como una clase para mantener organizado el código. Para importar la tarea en este caso es necesario escribir la línea _'from NOMBRE_ARCHIVO import NOMBRE_CLASE'_. Como la tarea de ejemplo se encuentra en un archivo llamado pickRewards.py y contiene la clase PickRewards, la línea a escribir sería _'from pickRewards import PickRewards'_:
+* Importar la tarea al archivo. En el ejemplo presentado, se definió la tarea pickRewards como una clase para mantener organizado el código. Para importar la tarea en este caso es necesario escribir la línea _'from NOMBRE_ARCHIVO import NOMBRE_CLASE'_. Como la tarea de ejemplo se encuentra en un archivo llamado pickRewards.py y contiene la clase PickRewards, la línea a escribir sería _'from pickRewards import PickRewards'_ (línea 6):
 
 ![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/f758e257-44b2-4662-96c3-8d98469079b1)
+
+* Agregar la opción al menú de la consola y llamar a la tarea para comenzar su ejecución. Para realizar este proceso es necesario realizar dos cambios en el código del archivo master.py. Primero, cambiar el texto que se imprime en la línea 36 para agregar el nuevo nombre de la tarea. Por convención, y para mantener un orden en el menú, se recomienda agregar al final de la cadena de caracteres que entra como parámetro al 'print' lo siguiente: '\nX - NOMBRE TAREA', donde X representa el número de la tarea (sería el número de la tarea anterior sumado 1) y NOMBRE TAREA sería el nombre deseado para la tarea. El otro cambio sería que entre las líneas 44 y 45 es necesario agregar el código para que se llame a ejecución la tarea cuando el usuario marque la opción adecuada. El cambio es sencillamente agregar una nueva línea 'elif' en la que se evalúe la condición "option == 'X'", donde X es el número de la tarea, en forma de string, y en el código que se ejecuta cuando la condición se cumple basta con hacer el llamado a ejecución. En nuestro caso solo basta con llamar al constructor de la clase correspondiente de la tarea:
+
+![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/45423588-f9c9-49dc-ab7f-0c86978dc17f)
 
 
 
