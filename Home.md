@@ -110,7 +110,13 @@ El método principal de la clase PickRewards es el método '__init__(self)', el 
 
 Los atributos de la clase son variables globales (a las que se puede acceder desde cualquier método de la clase) que sirven para guardar información requerida por más de un método. En nuestro caso hay un par de variables con las rutas hacia directorios importantes dentro del sistema de archivos del proyecto, información acerca del mapa y las localizaciones de los robots/recompensas, el nombre del controlador que van a usar los robots, arreglos con los publishers y subscribers de ROS usados, entre otros.
 
-El llamado a los métodos de apoyo se hace para mantener un código más legible y fácil de entender, además de hacer más sencillo que se hagan cambios a futuro. El método 'set_up_task()' se encarga de 
+El llamado a los métodos de apoyo se hace para mantener un código más legible y fácil de entender, además de hacer más sencillo que se hagan cambios a futuro. 
+* El método 'set_up_task()' se encarga de definir todo lo necesario para la tarea y guardar esa información en los atributos globales. En nuestro caso, esto se hace llamando a más métodos de apoyo: primero para seleccionar el mapa a usar y las configuraciones de robots/recompensas, y luego el proceso de calcular la ruta e instrucciones a seguir de cada robot.
+
+ ![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/535b3aa5-a489-4707-a365-8da909326122)
+
+
+
 
 
 # Referencias
