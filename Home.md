@@ -149,7 +149,24 @@ Una ventaja de tener una estructura de mensajes clara y ordenada es que permite 
 
 ### Nuevos controladores
 Para crear el archivo de un nuevo controlador se recomienda seguir los pasos de la interfaz en Webots (File -> New -> New Robot Controller...) y seguir los pasos que se muestran en el dialogo, con lo que tanto el archivo como la carpeta respectiva quedan creados. 
-Para este punto es importante recordar que en caso de que se quiera acceder a ROS desde el controlador, es necesario que la primera línea sea una referencia al intérprete de python [3]. Una recomendación para crear controladores es la de hacer uso de un condicional if `__name__` == '`__main__`'
+Para este punto es importante recordar que en caso de que se quiera acceder a ROS desde el controlador, es necesario que la primera línea sea una referencia al intérprete de python [3]. Una recomendación para crear controladores es la de hacer uso de un condicional if `__name__` == '`__main__`' para que solamente se ejecute el código dentro de este. Dentro de este condicional se recomienda hacer código para dos fases del comportamiento del robot: definir el estado inicial y definir el comportamiento a tiempo real.
+* La definición del estado inicial consiste en definir las variables globales y constantes que se requieren para el funcionamiento correcto del robot (como valores de velocidad, nombre del robot, etc.), inicializar las métricas de desempeño en un valor inicial, definir al robot y sus componentes (como sensores y motores de las ruedas), inicializar ROS (el subscriber y el publisher al tópico especificado), entre otros. 
+* Para definir el comportamiento a tiempo real es necesario definir un ciclo de ejecución que se mantenga ejecutando siempre, o por lo menos hasta que se termine de ejecutar la tarea. Eso se hace mediante el condicional de la línea 168, donde TIME_STEP es el time step básico del robot (TIME_STEP = int(robot.getBasicTimeStep)).
+
+![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/c67fa9e5-711b-440d-a872-711cb8e0e1e8)
+
+En el caso de la tarea propuesta, se optó por manejar una variable de 'estado' para el robot, la cual indica la instrucción que está llevando a cabo en un momento dado, y así por medio de condicionales indicarle al robot las acciones a tomar.
+
+![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/a54973a0-158a-4cd0-9f36-5e8701060e36)
+
+En caso de que se busque un comportamiento más dinámico apoyado por la comunicación entre robot y nodo maestro, basta con hacer los ajustes requeridos al método epuck_callback para así interpretar adecuadamente los mensajes recibidos del maestro, y seguir las instrucciones correspondientes.
+
+![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/5a59641d-c0e8-4b6c-9cb8-a5c6d3bd556c)
+
+### Métricas de desempeño
+Dependiendo del tipo de tarea, puede ser útil tomar métricas desde el nodo maestro o desde cada uno de los robots. En caso de la tarea presentada, se toman 4 métricas desde cada robot: el tiempo que se tomaron en completar la tarea, la cantidad de giros que hicieron, y la distancia total recorrida por cada rueda. Para tomar estas métricas se estableció su valor inicial de 0 al comienzo del condicional de ejecución en el controlador, y estas fueron actualizadas cada vez que ocurría una acción relevante (cada vez que giraban para la cantidad de giros y después de cada ejecución del ciclo para la distancia recorrida por las ruedas) y al final de la tarea (para el caso del tiempo total). Se recomienda a los usuarios seguir un enfoque similar en caso de que requieran tomar métricas desde el robot.
+
+En caso de que se requieran tomar métricas desde el nodo maestro, se recomienda inicializar variables para guardarlas desde antes del llamado al método 'rospy.spin()' del método 'send_greeting', y hacer los ajustes requeridos al método 'callback', para así interpretar correctamente los mensajes recibidos de los robots y actualizar las métricas apropiadamente.
 
 # Referencias
 [1] _ROS - Robot Operating System_. Open Robotics. https://www.ros.org/
