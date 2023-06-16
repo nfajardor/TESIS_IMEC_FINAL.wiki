@@ -106,9 +106,15 @@ Para ejecutar esa nueva tarea es necesario realizar algunos ajustes al código d
 
 # Referencias
 *[1] _ROS - Robot Operating System_. Open Robotics. https://www.ros.org/
+
 *[2] _Simulating your robots with Webots_. Cyberbotics. https://cyberbotics.com/
+
 *[3] F. de la Rosa, J. C. Arroyo. (2022). Taller #1 - Introducción a ROS. 
+
 *[4] _Ubuntu Install of ROS Noetic_. Open Robotics. http://wiki.ros.org/noetic/Installation/Ubuntu
+
 *[5] _Webots User Guide Installation Procedure_. Cyberbotics. https://cyberbotics.com/doc/guide/installation-procedure
+
 *[6] _Webots User Guide Tutorial 9: Using ROS (60 Minutes). Cyberbotics. https://cyberbotics.com/doc/guide/tutorial-9-using-ros
+
 *[7] Cormen, T.H., Leiserson, C.E., Rivest, R.L., Stein, C., _Introduction to algorithms_, MIT Press, 2009.
