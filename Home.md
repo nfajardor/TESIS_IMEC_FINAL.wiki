@@ -128,7 +128,13 @@ En caso de que la tarea requiera cambios importantes en el mundo, como se mencio
 4. Agregarle un nuevo tipo de sensor al robot, con lo que es necesario definir su tipo, posición, orientación, entre otros parámetros.
 Es altamente recomendado que antes de realizar cambios a este método se hagan pruebas manuales en el simulador donde se ensayen los nuevos componentes y así observar los cambios en el archivo del mundo para tener una guía de cómo plantear y automatizar estos cambios.
 
-* los métodos 'initialize_ros()' y 'send_greeting()' son las bases de 
+* El método 'initialize_ros()' plantea las bases de la comunicación de este script y cada uno de los robots que van a estar en el mundo. Este método parte por inicializar un nodo llamado 'master', para luego crear un tópico por cada robot presente en el mundo, para el cual tanto este como el robot respectivo pueden publicar y subscribirse a mensajes de tipo string. Las siguientes imágenes muestran el código del método, y un grafo que representa los tópicos para una prueba con tres robots:
+
+![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/55b1c154-3648-425c-bb8a-03d349976d72)
+![WhatsApp Image 2023-06-16 at 03 39 26](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/56e84cb9-d3bc-4306-a345-2382989cc965)
+
+
+
 
 # Referencias
 [1] _ROS - Robot Operating System_. Open Robotics. https://www.ros.org/
