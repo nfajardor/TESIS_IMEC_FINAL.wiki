@@ -133,6 +133,9 @@ Es altamente recomendado que antes de realizar cambios a este método se hagan p
 ![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/55b1c154-3648-425c-bb8a-03d349976d72)
 ![WhatsApp Image 2023-06-16 at 03 39 26](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/56e84cb9-d3bc-4306-a345-2382989cc965)
 
+* Finalmente, el método 'send_greeting()' se encarga de realizar un 'saludo' a cada uno de los robots. Esto se hace mediante el envío de un mensaje con una estructura definida 
+
+![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/f72bac44-4c2d-4e7f-acfe-0a8591060c43)
 
 
 
