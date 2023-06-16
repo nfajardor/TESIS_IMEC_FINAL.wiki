@@ -115,7 +115,7 @@ El llamado a los métodos de apoyo se hace para mantener un código más legible
 
  ![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/535b3aa5-a489-4707-a365-8da909326122)
 
-
+ En sí, se recomienda que todo lo referente a la definición de tareas se haga en este método, y llamando a métodos de apoyo. En caso que se desee realizar tareas que requieran elementos en el mundo diferentes a los ya establecidos como otros tipos de obstáculos, más de un tipo de recompensa, o tener más de un tipo de robot (sea en modelo o tarea a realizar), se recomienda que 
 
 
 
