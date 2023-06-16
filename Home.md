@@ -85,9 +85,14 @@ Una vez seleccionado esto, el usuario puede realizar dos tipos de edición sobre
 Al seleccionar cualquiera de las opciones de edición, se le pide al usuario el método para agregar estas configuraciones, si es un añadido aleatorio o manual. Para ambos casos se pide la cantidad de elementos a agregar a la configuración. En el caso del manual se deben agregar manualmente las coordenadas de cada uno de los elementos (sea robot o recompensa) y, en caso del robot, la orientación inicial (Norte, Sur, Este u Oeste).
 
 ### Definición de nuevas tareas
-Para explicar los procesos requeridos para la definición de nuevas tareas se va a hacer uso de una tarea previamente definida como ejemplo.
+A continuación, se presentan instrucciones recomendadas para que los usuarios puedan realizar los cambios requeridos al código para que se ajuste a sus necesidades.
 
 #### Creación de una nueva tarea
+Para crear una nueva tarea se recomienda crear un nuevo archivo de python en el directorio 'scripts' del paquete con el mismo nombre en el workspace de ros_scripts en el que se desarrolle todo el código pertinente a la tarea. En este punto es importante recordar que la primera línea debe ser un comentario que referencie la dirección al intérprete de Python, en caso de que se vaya a hacer uso de paquetes de ROS en ese script:
+![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/3b48e780-6f9f-4af3-a544-23f7ef35222b)
+Para ejecutar esa nueva tarea es necesario realizar algunos ajustes al código del script 'master.py':
+* Importar la tarea al archivo. En el ejemplo presentado, se definió la tarea pickRewards como una clase para mantener organizado el código. Para importar la tarea en este caso es necesario escribir la línea _'from NOMBRE_ARCHIVO import NOMBRE_CLASE'_. Como la tarea de ejemplo se encuentra en un archivo llamado pickRewards.py y contiene la clase PickRewards, la línea a escribir sería _'from pickRewards import PickRewards'_:
+![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/f758e257-44b2-4662-96c3-8d98469079b1)
 
 
 #### Mapas con condiciones especiales
@@ -100,10 +105,10 @@ Para explicar los procesos requeridos para la definición de nuevas tareas se va
 
 
 # Referencias
-[1] _ROS - Robot Operating System_. Open Robotics. https://www.ros.org/
-[2] _Simulating your robots with Webots_. Cyberbotics. https://cyberbotics.com/
-[3] F. de la Rosa, J. C. Arroyo. (2022). Taller #1 - Introducción a ROS. 
-[4] _Ubuntu Install of ROS Noetic_. Open Robotics. http://wiki.ros.org/noetic/Installation/Ubuntu
-[5] _Webots User Guide Installation Procedure_. Cyberbotics. https://cyberbotics.com/doc/guide/installation-procedure
-[6] _Webots User Guide Tutorial 9: Using ROS (60 Minutes). Cyberbotics. https://cyberbotics.com/doc/guide/tutorial-9-using-ros
-[7] Cormen, T.H., Leiserson, C.E., Rivest, R.L., Stein, C., _Introduction to algorithms_, MIT Press, 2009.
+*[1] _ROS - Robot Operating System_. Open Robotics. https://www.ros.org/
+*[2] _Simulating your robots with Webots_. Cyberbotics. https://cyberbotics.com/
+*[3] F. de la Rosa, J. C. Arroyo. (2022). Taller #1 - Introducción a ROS. 
+*[4] _Ubuntu Install of ROS Noetic_. Open Robotics. http://wiki.ros.org/noetic/Installation/Ubuntu
+*[5] _Webots User Guide Installation Procedure_. Cyberbotics. https://cyberbotics.com/doc/guide/installation-procedure
+*[6] _Webots User Guide Tutorial 9: Using ROS (60 Minutes). Cyberbotics. https://cyberbotics.com/doc/guide/tutorial-9-using-ros
+*[7] Cormen, T.H., Leiserson, C.E., Rivest, R.L., Stein, C., _Introduction to algorithms_, MIT Press, 2009.
