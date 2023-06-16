@@ -115,9 +115,14 @@ El llamado a los métodos de apoyo se hace para mantener un código más legible
 
  ![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/535b3aa5-a489-4707-a365-8da909326122)
 
- En sí, se recomienda que todo lo referente a la definición de tareas se haga en este método, y llamando a métodos de apoyo. En caso que se desee realizar tareas que requieran elementos en el mundo diferentes a los ya establecidos como otros tipos de obstáculos, más de un tipo de recompensa, o tener más de un tipo de robot (sea en modelo o tarea a realizar), se recomienda que 
+En sí, se recomienda que todo lo referente a la definición de tareas se haga en este método, y llamando a métodos de apoyo. En caso que se desee realizar tareas que requieran elementos en el mundo diferentes a los ya establecidos como otros tipos de obstáculos, más de un tipo de recompensa, o tener más de un tipo de robot (sea en modelo o tarea a realizar), se recomienda que se hagan los cambios pertinentes en este método en lugar de cambiar los contenidos del archivo mapCreator.py, pues es más sencillo. 
 
+* El método 'write_world_file()' se encarga de escribir el archivo 'webots.wbt' que será usado por el software de simulación para construir el mundo. En el caso del ejemplo, este archivo se escribe en cuatro partes. Primero, se importan los modelos a usar desde el repositorio de cyberbotics y se hacen los ajustes a la arena (es el piso del mundo, se busca que tenga el tamaño y propiedades adecuadas), las luces del mundo (para que la simulación se vea bien), y el punto de vista (para que este se sitúe a una altura y orientación adecuadas para poder ver toda la arena. Segundo, se ponen los obstáculos en las posiciones adecuadas del mapa (en este caso se usan como obstáculos cajas de madera). Tercero, se ponen las recompensas en las posiciones adecuadas (en este caso se usan luces puntuales de color verde). Finalmente, se ponen los robots y todos los elementos relevantes como sensores adicionales y el controlador a usar.
 
+![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/318c157d-1085-4080-917d-7d03f1d4b2fa)
+
+En caso de que la tarea requiera cambios importantes en el mundo, como se mencionó anteriormente, es necesario hacer los cambios pertinentes acá. Algunos ejemplos de esto son:
+* * s
 
 # Referencias
 [1] _ROS - Robot Operating System_. Open Robotics. https://www.ros.org/
