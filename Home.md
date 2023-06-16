@@ -121,8 +121,8 @@ En sí, se recomienda que todo lo referente a la definición de tareas se haga e
 
 ![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/318c157d-1085-4080-917d-7d03f1d4b2fa)
 
-En caso de que la tarea requiera cambios importantes en el mundo, como se mencionó anteriormente, es necesario hacer los cambios pertinentes acá. Algunos ejemplos de esto son:
-* * s
+En caso de que la tarea requiera cambios importantes en el mundo, como se mencionó anteriormente, es necesario hacer los cambios pertinentes acá. Algunos ejemplos de cambios útiles pueden ser:
+ * s
 
 # Referencias
 [1] _ROS - Robot Operating System_. Open Robotics. https://www.ros.org/
