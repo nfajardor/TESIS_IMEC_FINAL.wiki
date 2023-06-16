@@ -84,7 +84,7 @@ Una vez seleccionado esto, el usuario puede realizar dos tipos de edición sobre
 
 Al seleccionar cualquiera de las opciones de edición, se le pide al usuario el método para agregar estas configuraciones, si es un añadido aleatorio o manual. Para ambos casos se pide la cantidad de elementos a agregar a la configuración. En el caso del manual se deben agregar manualmente las coordenadas de cada uno de los elementos (sea robot o recompensa) y, en caso del robot, la orientación inicial (Norte, Sur, Este u Oeste).
 
-### Definición de nuevas tareas
+## Definición de nuevas tareas
 A continuación, se presentan instrucciones recomendadas para que los usuarios puedan realizar los cambios requeridos al código para que se ajuste a sus necesidades.
 
 Para crear una nueva tarea se recomienda crear un nuevo archivo de python en el directorio 'scripts' del paquete con el mismo nombre en el workspace de ros_scripts en el que se desarrolle todo el código pertinente a la tarea. En este punto es importante recordar que la primera línea debe ser un comentario que referencie la dirección al intérprete de Python, en caso de que se vaya a hacer uso de paquetes de ROS en ese script:
@@ -146,6 +146,9 @@ La siguiente imagen muestra el código de la función callback en el nodo maestr
 ![image](https://github.com/nfajardor/TESIS_IMEC_FINAL/assets/53888011/2ae6c5da-a2f1-4c4a-a372-4a8f8d547669)
 
 Una ventaja de tener una estructura de mensajes clara y ordenada es que permite programar comportamientos más dinámicos entre robots y maestro. Un ejemplo de esto es que en caso de que cada robot le indique al maestro su posición en todo momento, el maestro pueda interpretar los mensajes y predecir si pueda ocurrir un choque entre robots, con lo que este les envíe instrucciones para evitarlo.
+
+### Nuevos controladores
+Para crear el archivo de un nuevo controlador se recomienda seguir los pasos de la interfaz en Webots (File -> New -> New Robot Controller...) y seguir los pasos que se muestran, con lo que tanto el archivo como la carpeta respectiva quedan creados. 
 
 # Referencias
 [1] _ROS - Robot Operating System_. Open Robotics. https://www.ros.org/
