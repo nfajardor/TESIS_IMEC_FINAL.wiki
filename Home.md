@@ -148,7 +148,8 @@ La siguiente imagen muestra el código de la función callback en el nodo maestr
 Una ventaja de tener una estructura de mensajes clara y ordenada es que permite programar comportamientos más dinámicos entre robots y maestro. Un ejemplo de esto es que en caso de que cada robot le indique al maestro su posición en todo momento, el maestro pueda interpretar los mensajes y predecir si pueda ocurrir un choque entre robots, con lo que este les envíe instrucciones para evitarlo.
 
 ### Nuevos controladores
-Para crear el archivo de un nuevo controlador se recomienda seguir los pasos de la interfaz en Webots (File -> New -> New Robot Controller...) y seguir los pasos que se muestran, con lo que tanto el archivo como la carpeta respectiva quedan creados. 
+Para crear el archivo de un nuevo controlador se recomienda seguir los pasos de la interfaz en Webots (File -> New -> New Robot Controller...) y seguir los pasos que se muestran en el dialogo, con lo que tanto el archivo como la carpeta respectiva quedan creados. 
+Para este punto es importante recordar que en caso de que se quiera acceder a ROS desde el controlador, es necesario que la primera línea sea una referencia al intérprete de python [3]. Una recomendación para crear controladores es la de hacer uso de un método main ("if __name__ == '__main__'")
 
 # Referencias
 [1] _ROS - Robot Operating System_. Open Robotics. https://www.ros.org/
